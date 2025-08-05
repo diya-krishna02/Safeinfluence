@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login | SafeInfluence</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <main class="hero login-container">
+        <h1>Welcome!</h1>
+        <p>Please enter a nickname to join the SafeInfluence community.</p>
+        <form id="loginForm">
+            <input type="text" id="nickname" placeholder="Your Nickname" required>
+            <button type="submit" class="btn">Start Your Journey</button>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nickname = document.getElementById('nickname').value;
+            localStorage.setItem('safefluence_nickname', nickname);
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

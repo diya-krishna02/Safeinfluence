@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Quiz | SafeInfluence</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>🎓 Scam Spotter Quiz</h1>
+        <p class="tagline">Learn safety while playing</p>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <form id="quizForm">
+                <div class="feature quiz-question" data-question="1">
+                    <p>1. What is phishing?</p>
+                    <label><input type="radio" name="q1" value="a" /> A sea creature</label><br/>
+                    <label><input type="radio" name="q1" value="b" /> A fake website trying to steal info</label><br/>
+                    <label><input type="radio" name="q1" value="c" /> A mobile game</label>
+                    <span class="feedback-icon" id="feedback-1"></span>
+                </div>
+
+                <div class="feature quiz-question" data-question="2">
+                    <p>2. Which one is a strong password?</p>
+                    <label><input type="radio" name="q2" value="a" /> password123</label><br/>
+                    <label><input type="radio" name="q2" value="b" /> John@2022</label><br/>
+                    <label><input type="radio" name="q2" value="c" /> #K$9vL!3@</label>
+                    <span class="feedback-icon" id="feedback-2"></span>
+                </div>
+
+                <div class="feature quiz-question" data-question="3">
+                    <p>3. What should you check before clicking a suspicious link?</p>
+                    <label><input type="radio" name="q3" value="a" /> Color of the text</label><br/>
+                    <label><input type="radio" name="q3" value="b" /> URL structure and spelling</label><br/>
+                    <label><input type="radio" name="q3" value="c" /> Size of the button</label>
+                    <span class="feedback-icon" id="feedback-3"></span>
+                </div>
+
+                <div class="feature quiz-question" data-question="4">
+                    <p>4. What is malware?</p>
+                    <label><input type="radio" name="q4" value="a" /> A software that protects you</label><br/>
+                    <label><input type="radio" name="q4" value="b" /> A malicious software that can harm your device</label><br/>
+                    <label><input type="radio" name="q4" value="c" /> A game on mobile</label>
+                    <span class="feedback-icon" id="feedback-4"></span>
+                </div>
+
+                <div class="feature quiz-question" data-question="5">
+                    <p>5. How can two-factor authentication help you?</p>
+                    <label><input type="radio" name="q5" value="a" /> It speeds up login</label><br/>
+                    <label><input type="radio" name="q5" value="b" /> It adds extra security by asking a second proof</label><br/>
+                    <label><input type="radio" name="q5" value="c" /> It reduces password length</label>
+                    <span class="feedback-icon" id="feedback-5"></span>
+                </div>
+
+                <button type="submit" class="btn">Submit Quiz</button>
+            </form>
+
+            <div id="quizResult" style="display: none;">
+                </div>
+        </section>
+    </main>
+
+    <script src="chatbot.js"></script>
+
+    <script>
+        const form = document.getElementById("quizForm");
+        const resultDiv = document.getElementById("quizResult");
+        const progressBar = document.getElementById("progressBar");
+        const questions = document.querySelectorAll('.quiz-question');
+        let currentQuestion = 0;
+
+        function updateProgressBar() {
+            const progress = (currentQuestion / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            let score = 0;
+            const answers = {
+                q1: "b",
+                q2: "c",
+                q3: "b",
+                q4: "b",
+                q5: "b"
+            };
+            const totalQuestions = Object.keys(answers).length;
+            let correctAnswers = 0;
+
+            const quizData = new FormData(form);
+            const userAnswers = Object.fromEntries(quizData.entries());
+
+            // Instant feedback and score calculation
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = `q${i}`;
+                const userAnswer = userAnswers[questionName];
+                const correctAnswer = answers[questionName];
+                const feedbackIcon = document.getElementById(`feedback-${i}`);
+
+                if (userAnswer === correctAnswer) {
+                    correctAnswers++;
+                    feedbackIcon.innerHTML = '✅';
+                    feedbackIcon.style.color = '#64ffda';
+                } else {
+                    feedbackIcon.innerHTML = '❌';
+                    feedbackIcon.style.color = 'hotpink';
+                }
+            }
+
+            // Update local storage and display final score
+            localStorage.setItem("safefluence_score", correctAnswers);
+
+            resultDiv.innerHTML = `
+                <h3>Quiz Complete! 🎉</h3>
+                <p>You scored <strong>${correctAnswers} out of ${totalQuestions} XP!</strong></p>
+                <p>Correct answers: ${correctAnswers}</p>
+                <p>Incorrect answers: ${totalQuestions - correctAnswers}</p>
+                <a href="leaderboard.html" class="btn">View Leaderboard</a>
+                <button class="btn-share" onclick="shareScore(${correctAnswers}, ${totalQuestions})">Share Score</button>
+            `;
+            resultDiv.style.display = 'block';
+
+            // Optional: Hide the form after submission
+            form.style.display = 'none';
+        });
+
+        function shareScore(score, total) {
+            const shareText = `I just scored ${score}/${total} XP on the SafeInfluence Scam Spotter Quiz! Can you beat my score? #SafeInfluence #CyberSecurity`;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My SafeInfluence Quiz Score',
+                    text: shareText,
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                // Fallback for browsers that don't support the Web Share API
+                alert(`Share this: ${shareText}`);
+            }
+        }
+    </script>
+</body>
+</html>

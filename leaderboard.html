@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Leaderboard | SafeInfluence</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="chatbot.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>🏆 Weekly Leaderboard</h1>
+    </header>
+
+    <main class="hero">
+        <ol id="leaderboard">
+            </ol>
+    </main>
+
+    <script>
+        const data = [
+            { name: "You", score: parseInt(localStorage.getItem("safefluence_score") || "0") },
+            { name: "Ayesha", score: 5 },
+            { name: "Ravi", score: 4 },
+            { name: "Zara", score: 3 }
+        ];
+
+        data.sort((a, b) => b.score - a.score);
+
+        const leaderboardList = document.getElementById("leaderboard");
+        leaderboardList.innerHTML = data.map((player, index) => {
+            const rank = index + 1;
+            let badge = '';
+            let emoji = '';
+            if (rank === 1) {
+                badge = 'Cyber Guardian';
+                emoji = '🥇';
+            } else if (rank === 2) {
+                badge = 'Security Ace';
+                emoji = '🥈';
+            } else if (rank === 3) {
+                badge = 'Phishing Fighter';
+                emoji = '🥉';
+            }
+            return `
+                <li class="leaderboard-entry">
+                    <span class="rank">${emoji} #${rank}</span>
+                    <span class="player-name">${player.name}</span>
+                    <span class="player-score">${player.score} XP</span>
+                    ${badge ? `<span class="player-badge">${badge}</span>` : ''}
+                </li>
+            `;
+        }).join("");
+    </script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

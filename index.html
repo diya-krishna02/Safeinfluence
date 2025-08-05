@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SafeInfluence | Home</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>SafeInfluence</h1>
+        <p class="tagline">Empowering Smart & Safe Influencers</p>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Welcome to SafeInfluence, <span id="userNickname"></span>!</h2>
+            <p>Your all-in-one hub to grow safely on social media. From phishing protection to mental wellness – we've got your back.</p>
+        </section>
+
+        <section class="features">
+            <div class="feature content-card" data-content="available-anytime">
+                <img src="https://cdn-icons-png.flaticon.com/128/2020/2020773.png" alt="24/7 Icon" />
+                <h3>Available Anytime</h3>
+                <p>Get round-the-clock chatbot support via SafeBot, or connect with professionals.</p>
+            </div>
+            <div class="feature content-card" data-content="Browse-tips">
+                <img src="https://cdn-icons-png.flaticon.com/128/190/190411.png" alt="Shield Icon" />
+                <h3>Secure Browse Tips</h3>
+                <p>Learn how to spot fake accounts, verify sponsored content, and protect your identity online.</p>
+            </div>
+            <div class="feature">
+                <img src="https://cdn-icons-png.flaticon.com/128/535/535234.png" alt="Leaderboard Icon" />
+                <h3>Gamified Quizzes</h3>
+                <p>Learn safety the fun way – climb the leaderboard and earn badges!</p>
+                <a href="quiz.html" class="btn">Play Quiz</a>
+                <a href="leaderboard.html" class="btn-secondary">View Leaderboard</a>
+            </div>
+        </section>
+
+        <div id="dynamicContentModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <div id="modalContent">
+                    <div class="loader-container">
+                        <div class="loader"></div>
+                        <p>Loading content...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <h4>Contact Us</h4>
+        <p>Email: contact@safefluence.com</p>
+        <p>Location: Trivandrum, Kerala</p>
+        <p>Upcoming Features: AI Filters, Content Scheduler, Scam Detector</p>
+    </footer>
+    <script src="chatbot.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nickname = localStorage.getItem('safefluence_nickname');
+            if (!nickname) {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('userNickname').innerText = nickname;
+            }
+        });
+
+        const modal = document.getElementById('dynamicContentModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeBtn = document.querySelector('.close-btn');
+        const featureCards = document.querySelectorAll('.content-card');
+
+        featureCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const contentId = card.dataset.content;
+                showLoading();
+                modal.style.display = 'flex';
+
+                setTimeout(() => {
+                    if (contentId === 'available-anytime') {
+                        modalContent.innerHTML = `
+                            <h3>24/7 Available</h3>
+                            <p>Our SafeBot is here to answer your questions around the clock. For more specific needs, you can connect with our vetted network of professionals.</p>
+                            <div class="professional-links">
+                                <a href="#" class="btn-professional">Connect to Lawyer</a>
+                                <a href="#" class="btn-professional">Connect to Psychologist</a>
+                            </div>
+                        `;
+                    } else if (contentId === 'Browse-tips') {
+                        modalContent.innerHTML = `
+                            <h3>Secure Browse Tips</h3>
+                            <div class="tip-card">
+                                <h4>Tip #1: Spotting Phishing</h4>
+                                <p>Phishing attempts often use urgent language and poor grammar. Always check the sender's email address and hover over links to see the real destination.</p>
+                            </div>
+                            <div class="tip-card">
+                                <h4>Tip #2: Strong Passwords</h4>
+                                <p>Use a unique, long password with a mix of letters, numbers, and symbols for each account. Consider using a password manager.</p>
+                            </div>
+                            <div class="tip-card">
+                                <h4>Tip #3: Two-Factor Authentication (2FA)</h4>
+                                <p>Enable 2FA on all your social media and email accounts. It adds an extra layer of security, making it much harder for hackers to access your profile.</p>
+                            </div>
+                        `;
+                    }
+                }, 1500); // Simulate a 1.5 second loading time
+            });
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        function showLoading() {
+            modalContent.innerHTML = `
+                <div class="loader-container">
+                    <div class="loader"></div>
+                    <p>Loading content...</p>
+                </div>
+            `;
+        }
+    </script>
+
+    <iframe
+        id="chatbot-frame"
+        src="https://www.chatbase.co/chatbot-iframe/-6b-7KVHIgXdZKQXmM4_P"
+        allow="microphone"
+    ></iframe>
+</body>
+</html>
